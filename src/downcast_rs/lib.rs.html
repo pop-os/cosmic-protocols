@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/downcast-rs-1.2.1/src/lib.rs`."><title>lib.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-0c87338a.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="downcast_rs" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.1 (58cf8f9c3 2026-10-13)" data-channel="1.99.1" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">downcast_rs/</div>lib.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#![deny(unsafe_code,rustdoc::bare_urls)]
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/downcast-rs-1.2.1/src/lib.rs`."><title>lib.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="downcast_rs" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">downcast_rs/</div>lib.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#![deny(unsafe_code,rustdoc::bare_urls)]
 <a href=#2 id=2 data-nosnippet>2</a>#![cfg_attr(not(feature = <span class="string">"std"</span>), no_std)]
 <a href=#3 id=3 data-nosnippet>3</a></span><span class="doccomment">//! [![Build status](https://img.shields.io/github/actions/workflow/status/marcianx/downcast-rs/main.yml?branch=master)](https://github.com/marcianx/downcast-rs/actions)
 <a href=#4 id=4 data-nosnippet>4</a>//! [![Latest version](https://img.shields.io/crates/v/downcast-rs.svg)](https://crates.io/crates/downcast-rs)
@@ -174,34 +174,34 @@
 <a href=#174 id=174 data-nosnippet>174</a></span><span class="kw">pub trait </span>Downcast: Any {
 <a href=#175 id=175 data-nosnippet>175</a>    <span class="doccomment">/// Convert `Box&lt;dyn Trait&gt;` (where `Trait: Downcast`) to `Box&lt;dyn Any&gt;`. `Box&lt;dyn Any&gt;` can
 <a href=#176 id=176 data-nosnippet>176</a>    /// then be further `downcast` into `Box&lt;ConcreteType&gt;` where `ConcreteType` implements `Trait`.
-<a href=#177 id=177 data-nosnippet>177</a>    </span><span class="kw">fn </span>into_any(<span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;) -&gt; Box&lt;<span class="kw">dyn </span>Any&gt;;
+<a href=#177 id=177 data-nosnippet>177</a>    </span><span class="kw">fn </span>into_any(<span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;) -&gt; Box&lt;dyn Any&gt;;
 <a href=#178 id=178 data-nosnippet>178</a>    <span class="doccomment">/// Convert `Rc&lt;Trait&gt;` (where `Trait: Downcast`) to `Rc&lt;Any&gt;`. `Rc&lt;Any&gt;` can then be
 <a href=#179 id=179 data-nosnippet>179</a>    /// further `downcast` into `Rc&lt;ConcreteType&gt;` where `ConcreteType` implements `Trait`.
-<a href=#180 id=180 data-nosnippet>180</a>    </span><span class="kw">fn </span>into_any_rc(<span class="self">self</span>: Rc&lt;<span class="self">Self</span>&gt;) -&gt; Rc&lt;<span class="kw">dyn </span>Any&gt;;
+<a href=#180 id=180 data-nosnippet>180</a>    </span><span class="kw">fn </span>into_any_rc(<span class="self">self</span>: Rc&lt;<span class="self">Self</span>&gt;) -&gt; Rc&lt;dyn Any&gt;;
 <a href=#181 id=181 data-nosnippet>181</a>    <span class="doccomment">/// Convert `&amp;Trait` (where `Trait: Downcast`) to `&amp;Any`. This is needed since Rust cannot
 <a href=#182 id=182 data-nosnippet>182</a>    /// generate `&amp;Any`'s vtable from `&amp;Trait`'s.
-<a href=#183 id=183 data-nosnippet>183</a>    </span><span class="kw">fn </span>as_any(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span><span class="kw">dyn </span>Any;
+<a href=#183 id=183 data-nosnippet>183</a>    </span><span class="kw">fn </span>as_any(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>dyn Any;
 <a href=#184 id=184 data-nosnippet>184</a>    <span class="doccomment">/// Convert `&amp;mut Trait` (where `Trait: Downcast`) to `&amp;Any`. This is needed since Rust cannot
 <a href=#185 id=185 data-nosnippet>185</a>    /// generate `&amp;mut Any`'s vtable from `&amp;mut Trait`'s.
-<a href=#186 id=186 data-nosnippet>186</a>    </span><span class="kw">fn </span>as_any_mut(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;mut </span><span class="kw">dyn </span>Any;
+<a href=#186 id=186 data-nosnippet>186</a>    </span><span class="kw">fn </span>as_any_mut(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;mut </span>dyn Any;
 <a href=#187 id=187 data-nosnippet>187</a>}
 <a href=#188 id=188 data-nosnippet>188</a>
 <a href=#189 id=189 data-nosnippet>189</a><span class="kw">impl</span>&lt;T: Any&gt; Downcast <span class="kw">for </span>T {
-<a href=#190 id=190 data-nosnippet>190</a>    <span class="kw">fn </span>into_any(<span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;) -&gt; Box&lt;<span class="kw">dyn </span>Any&gt; { <span class="self">self </span>}
-<a href=#191 id=191 data-nosnippet>191</a>    <span class="kw">fn </span>into_any_rc(<span class="self">self</span>: Rc&lt;<span class="self">Self</span>&gt;) -&gt; Rc&lt;<span class="kw">dyn </span>Any&gt; { <span class="self">self </span>}
-<a href=#192 id=192 data-nosnippet>192</a>    <span class="kw">fn </span>as_any(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span><span class="kw">dyn </span>Any { <span class="self">self </span>}
-<a href=#193 id=193 data-nosnippet>193</a>    <span class="kw">fn </span>as_any_mut(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;mut </span><span class="kw">dyn </span>Any { <span class="self">self </span>}
+<a href=#190 id=190 data-nosnippet>190</a>    <span class="kw">fn </span>into_any(<span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;) -&gt; Box&lt;dyn Any&gt; { <span class="self">self </span>}
+<a href=#191 id=191 data-nosnippet>191</a>    <span class="kw">fn </span>into_any_rc(<span class="self">self</span>: Rc&lt;<span class="self">Self</span>&gt;) -&gt; Rc&lt;dyn Any&gt; { <span class="self">self </span>}
+<a href=#192 id=192 data-nosnippet>192</a>    <span class="kw">fn </span>as_any(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>dyn Any { <span class="self">self </span>}
+<a href=#193 id=193 data-nosnippet>193</a>    <span class="kw">fn </span>as_any_mut(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;mut </span>dyn Any { <span class="self">self </span>}
 <a href=#194 id=194 data-nosnippet>194</a>}
 <a href=#195 id=195 data-nosnippet>195</a>
 <a href=#196 id=196 data-nosnippet>196</a><span class="doccomment">/// Extends `Downcast` to support `Sync` traits that thus support `Arc` downcasting as well.
 <a href=#197 id=197 data-nosnippet>197</a></span><span class="kw">pub trait </span>DowncastSync: Downcast + Send + Sync {
 <a href=#198 id=198 data-nosnippet>198</a>    <span class="doccomment">/// Convert `Arc&lt;Trait&gt;` (where `Trait: Downcast`) to `Arc&lt;Any&gt;`. `Arc&lt;Any&gt;` can then be
 <a href=#199 id=199 data-nosnippet>199</a>    /// further `downcast` into `Arc&lt;ConcreteType&gt;` where `ConcreteType` implements `Trait`.
-<a href=#200 id=200 data-nosnippet>200</a>    </span><span class="kw">fn </span>into_any_arc(<span class="self">self</span>: Arc&lt;<span class="self">Self</span>&gt;) -&gt; Arc&lt;<span class="kw">dyn </span>Any + Send + Sync&gt;;
+<a href=#200 id=200 data-nosnippet>200</a>    </span><span class="kw">fn </span>into_any_arc(<span class="self">self</span>: Arc&lt;<span class="self">Self</span>&gt;) -&gt; Arc&lt;dyn Any + Send + Sync&gt;;
 <a href=#201 id=201 data-nosnippet>201</a>}
 <a href=#202 id=202 data-nosnippet>202</a>
 <a href=#203 id=203 data-nosnippet>203</a><span class="kw">impl</span>&lt;T: Any + Send + Sync&gt; DowncastSync <span class="kw">for </span>T {
-<a href=#204 id=204 data-nosnippet>204</a>    <span class="kw">fn </span>into_any_arc(<span class="self">self</span>: Arc&lt;<span class="self">Self</span>&gt;) -&gt; Arc&lt;<span class="kw">dyn </span>Any + Send + Sync&gt; { <span class="self">self </span>}
+<a href=#204 id=204 data-nosnippet>204</a>    <span class="kw">fn </span>into_any_arc(<span class="self">self</span>: Arc&lt;<span class="self">Self</span>&gt;) -&gt; Arc&lt;dyn Any + Send + Sync&gt; { <span class="self">self </span>}
 <a href=#205 id=205 data-nosnippet>205</a>}
 <a href=#206 id=206 data-nosnippet>206</a>
 <a href=#207 id=207 data-nosnippet>207</a><span class="doccomment">/// Adds downcasting support to traits that extend `downcast::Downcast` by defining forwarding
@@ -218,7 +218,7 @@
 <a href=#218 id=218 data-nosnippet>218</a>    ) =&gt; {
 <a href=#219 id=219 data-nosnippet>219</a>        <span class="macro">impl_downcast!</span> {
 <a href=#220 id=220 data-nosnippet>220</a>            @inject_where
-<a href=#221 id=221 data-nosnippet>221</a>                [<span class="kw">impl</span>&lt;$(<span class="macro-nonterminal">$forall_types</span>),<span class="kw-2">*</span>&gt; <span class="kw">dyn </span><span class="macro-nonterminal">$trait_</span>&lt;$(<span class="macro-nonterminal">$param_types</span>)<span class="kw-2">*</span>&gt;]
+<a href=#221 id=221 data-nosnippet>221</a>                [<span class="kw">impl</span>&lt;$(<span class="macro-nonterminal">$forall_types</span>),<span class="kw-2">*</span>&gt; dyn <span class="macro-nonterminal">$trait_</span>&lt;$(<span class="macro-nonterminal">$param_types</span>)<span class="kw-2">*</span>&gt;]
 <a href=#222 id=222 data-nosnippet>222</a>                types [$(<span class="macro-nonterminal">$forall_types</span>),<span class="kw-2">*</span>]
 <a href=#223 id=223 data-nosnippet>223</a>                <span class="kw">where </span>[$(<span class="macro-nonterminal">$preds</span>)<span class="kw-2">*</span>]
 <a href=#224 id=224 data-nosnippet>224</a>                [{
@@ -234,7 +234,7 @@
 <a href=#234 id=234 data-nosnippet>234</a>    ) =&gt; {
 <a href=#235 id=235 data-nosnippet>235</a>        <span class="macro">impl_downcast!</span> {
 <a href=#236 id=236 data-nosnippet>236</a>            @inject_where
-<a href=#237 id=237 data-nosnippet>237</a>                [<span class="kw">impl</span>&lt;$(<span class="macro-nonterminal">$forall_types</span>),<span class="kw-2">*</span>&gt; <span class="kw">dyn </span><span class="macro-nonterminal">$trait_</span>&lt;$(<span class="macro-nonterminal">$param_types</span>)<span class="kw-2">*</span>&gt;]
+<a href=#237 id=237 data-nosnippet>237</a>                [<span class="kw">impl</span>&lt;$(<span class="macro-nonterminal">$forall_types</span>),<span class="kw-2">*</span>&gt; dyn <span class="macro-nonterminal">$trait_</span>&lt;$(<span class="macro-nonterminal">$param_types</span>)<span class="kw-2">*</span>&gt;]
 <a href=#238 id=238 data-nosnippet>238</a>                types [$(<span class="macro-nonterminal">$forall_types</span>),<span class="kw-2">*</span>]
 <a href=#239 id=239 data-nosnippet>239</a>                <span class="kw">where </span>[$(<span class="macro-nonterminal">$preds</span>)<span class="kw-2">*</span>]
 <a href=#240 id=240 data-nosnippet>240</a>                [{
@@ -432,7 +432,7 @@
 <a href=#432 id=432 data-nosnippet>432</a>            <span class="macro">test_mod!</span> {
 <a href=#433 id=433 data-nosnippet>433</a>                <span class="macro-nonterminal">$test_mod_name</span>,
 <a href=#434 id=434 data-nosnippet>434</a>                <span class="kw">trait </span><span class="macro-nonterminal">$base_trait </span>{ $(<span class="macro-nonterminal">$base_impl</span>:tt)* },
-<a href=#435 id=435 data-nosnippet>435</a>                <span class="kw">type dyn </span><span class="macro-nonterminal">$base_trait</span>,
+<a href=#435 id=435 data-nosnippet>435</a>                <span class="kw">type </span>dyn <span class="macro-nonterminal">$base_trait</span>,
 <a href=#436 id=436 data-nosnippet>436</a>                non_sync: { $(<span class="macro-nonterminal">$non_sync_def</span>)* },
 <a href=#437 id=437 data-nosnippet>437</a>                sync: { $(<span class="macro-nonterminal">$sync_def</span>)* }
 <a href=#438 id=438 data-nosnippet>438</a>            }
@@ -608,7 +608,7 @@
 <a href=#608 id=608 data-nosnippet>608</a>
 <a href=#609 id=609 data-nosnippet>609</a>    <span class="macro">test_mod!</span>(associated,
 <a href=#610 id=610 data-nosnippet>610</a>        <span class="kw">trait </span>Base { <span class="kw">type </span>H = f32; },
-<a href=#611 id=611 data-nosnippet>611</a>        <span class="kw">type dyn </span>Base&lt;H=f32&gt;,
+<a href=#611 id=611 data-nosnippet>611</a>        <span class="kw">type </span>dyn Base&lt;H=f32&gt;,
 <a href=#612 id=612 data-nosnippet>612</a>        non_sync: {
 <a href=#613 id=613 data-nosnippet>613</a>            <span class="kw">trait </span>Base: Downcast { <span class="kw">type </span>H; }
 <a href=#614 id=614 data-nosnippet>614</a>            <span class="macro">impl_downcast!</span>(Base assoc H);
@@ -620,7 +620,7 @@
 <a href=#620 id=620 data-nosnippet>620</a>
 <a href=#621 id=621 data-nosnippet>621</a>    <span class="macro">test_mod!</span>(constrained_associated,
 <a href=#622 id=622 data-nosnippet>622</a>        <span class="kw">trait </span>Base { <span class="kw">type </span>H = f32; },
-<a href=#623 id=623 data-nosnippet>623</a>        <span class="kw">type dyn </span>Base&lt;H=f32&gt;,
+<a href=#623 id=623 data-nosnippet>623</a>        <span class="kw">type </span>dyn Base&lt;H=f32&gt;,
 <a href=#624 id=624 data-nosnippet>624</a>        non_sync: {
 <a href=#625 id=625 data-nosnippet>625</a>            <span class="kw">trait </span>Base: Downcast { <span class="kw">type </span>H: Copy; }
 <a href=#626 id=626 data-nosnippet>626</a>            <span class="macro">impl_downcast!</span>(Base assoc H <span class="kw">where </span>H: Copy);
@@ -632,7 +632,7 @@
 <a href=#632 id=632 data-nosnippet>632</a>
 <a href=#633 id=633 data-nosnippet>633</a>    <span class="macro">test_mod!</span>(param_and_associated,
 <a href=#634 id=634 data-nosnippet>634</a>        <span class="kw">trait </span>Base&lt;u32&gt; { <span class="kw">type </span>H = f32; },
-<a href=#635 id=635 data-nosnippet>635</a>        <span class="kw">type dyn </span>Base&lt;u32, H=f32&gt;,
+<a href=#635 id=635 data-nosnippet>635</a>        <span class="kw">type </span>dyn Base&lt;u32, H=f32&gt;,
 <a href=#636 id=636 data-nosnippet>636</a>        non_sync: {
 <a href=#637 id=637 data-nosnippet>637</a>            <span class="kw">trait </span>Base&lt;T&gt;: Downcast { <span class="kw">type </span>H; }
 <a href=#638 id=638 data-nosnippet>638</a>            <span class="macro">impl_downcast!</span>(Base&lt;T&gt; assoc H);
@@ -644,7 +644,7 @@
 <a href=#644 id=644 data-nosnippet>644</a>
 <a href=#645 id=645 data-nosnippet>645</a>    <span class="macro">test_mod!</span>(constrained_param_and_associated,
 <a href=#646 id=646 data-nosnippet>646</a>        <span class="kw">trait </span>Base&lt;u32&gt; { <span class="kw">type </span>H = f32; },
-<a href=#647 id=647 data-nosnippet>647</a>        <span class="kw">type dyn </span>Base&lt;u32, H=f32&gt;,
+<a href=#647 id=647 data-nosnippet>647</a>        <span class="kw">type </span>dyn Base&lt;u32, H=f32&gt;,
 <a href=#648 id=648 data-nosnippet>648</a>        non_sync: {
 <a href=#649 id=649 data-nosnippet>649</a>            <span class="kw">trait </span>Base&lt;T: Clone&gt;: Downcast { <span class="kw">type </span>H: Copy; }
 <a href=#650 id=650 data-nosnippet>650</a>            <span class="macro">impl_downcast!</span>(Base&lt;T&gt; assoc H <span class="kw">where </span>T: Clone, H: Copy);
@@ -666,7 +666,7 @@
 <a href=#666 id=666 data-nosnippet>666</a>
 <a href=#667 id=667 data-nosnippet>667</a>    <span class="macro">test_mod!</span>(concrete_associated,
 <a href=#668 id=668 data-nosnippet>668</a>        <span class="kw">trait </span>Base { <span class="kw">type </span>H = u32; },
-<a href=#669 id=669 data-nosnippet>669</a>        <span class="kw">type dyn </span>Base&lt;H=u32&gt;,
+<a href=#669 id=669 data-nosnippet>669</a>        <span class="kw">type </span>dyn Base&lt;H=u32&gt;,
 <a href=#670 id=670 data-nosnippet>670</a>        non_sync: {
 <a href=#671 id=671 data-nosnippet>671</a>            <span class="kw">trait </span>Base: Downcast { <span class="kw">type </span>H; }
 <a href=#672 id=672 data-nosnippet>672</a>            <span class="macro">impl_downcast!</span>(concrete Base assoc H=u32);
@@ -678,7 +678,7 @@
 <a href=#678 id=678 data-nosnippet>678</a>
 <a href=#679 id=679 data-nosnippet>679</a>    <span class="macro">test_mod!</span>(concrete_parametrized_associated,
 <a href=#680 id=680 data-nosnippet>680</a>        <span class="kw">trait </span>Base&lt;u32&gt; { <span class="kw">type </span>H = f32; },
-<a href=#681 id=681 data-nosnippet>681</a>        <span class="kw">type dyn </span>Base&lt;u32, H=f32&gt;,
+<a href=#681 id=681 data-nosnippet>681</a>        <span class="kw">type </span>dyn Base&lt;u32, H=f32&gt;,
 <a href=#682 id=682 data-nosnippet>682</a>        non_sync: {
 <a href=#683 id=683 data-nosnippet>683</a>            <span class="kw">trait </span>Base&lt;T&gt;: Downcast { <span class="kw">type </span>H; }
 <a href=#684 id=684 data-nosnippet>684</a>            <span class="macro">impl_downcast!</span>(concrete Base&lt;u32&gt; assoc H=f32);

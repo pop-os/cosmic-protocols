@@ -66,6 +66,9 @@
     <description summary="settings of the panel an applet is embedded in">
       Provides the settings of the panel this applet is embedded in, so that
       the applet can lay itself out and size its window for that panel.
+      After creating the cosmic_panel_applet_v1 the compositor MUST send the
+      initial values of all settings followed by done. Later updates to the
+      settings may emit any number of events followed by done.
     </description>
 
     <event name="panel_name">
